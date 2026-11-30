@@ -129,6 +129,8 @@ def fetch_and_merge():
             'sources': sources
         })
 
+    # Filter out small amounts (< 200) according to requirement update
+    clients = [c for c in clients if c['amount'] >= 200]
     clients.sort(key=lambda x: x['name'])
 
     return {
@@ -138,7 +140,7 @@ def fetch_and_merge():
             'erp_fetched': len(erp_items),
             'records_dropped': dropped_count,
             'duplicates_merged': duplicates_merged,
-            'unique_clients': unique_clients
+            'unique_clients': len(clients)
         }
     }
 
